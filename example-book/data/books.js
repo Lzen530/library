@@ -1,7 +1,15 @@
+export const genres = [
+  { id: 'novel', name: '소설', title: '📖 소설' },
+  { id: 'essay', name: '에세이', title: '✍️ 에세이' },
+  { id: 'it', name: 'IT', title: '🖥️ IT' },
+  { id: 'poem', name: '시', title: '🌸 시' },
+];
+
 const books = [
   {
     id: 'almond',
     title: '이방인',
+    description: '어머니의 장례식에서 무심해 보였던 뫼르소가 살인 사건의 재판에서 자신의 감정까지 심판받는 이야기다.',
     author: '알베르 카뮈',
     genre: 'novel',
     rating: 5,
@@ -11,6 +19,7 @@ const books = [
   {
     id: 'convenience-store',
     title: '데미안',
+    description: '싱클레어가 데미안을 만나 익숙한 선과 악의 경계를 의심하며 자기만의 길을 찾아간다.',
     author: '헤르만 헤세',
     genre: 'novel',
     rating: 4,
@@ -20,6 +29,7 @@ const books = [
   {
     id: 'dream-store',
     title: '모비 딕',
+    description: '포경선 피쿼드호에 오른 이슈메일이 흰 고래를 쫓는 에이해브 선장과 선원들의 항해를 들려준다.',
     author: '허먼 멜빌',
     genre: 'novel',
     rating: 3,
@@ -29,6 +39,7 @@ const books = [
   {
     id: 'world-of-children',
     title: '유리, 아이러니 그리고 신',
+    description: '앤 카슨이 시와 산문을 오가며 사랑이 끝난 뒤의 상실과 기억, 신앙을 탐색한다.',
     author: '앤 카슨 외',
     genre: 'essay',
     rating: 5,
@@ -38,6 +49,7 @@ const books = [
   {
     id: 'clean-code',
     title: '바이브 코딩 도전기: 내가 쓰려고 만든 앱이 앱 스토어 1위까지',
+    description: '직접 쓰고 싶던 앱을 AI와 함께 만들고 앱 스토어에 출시하기까지의 시행착오를 담았다.',
     author: '김솔',
     genre: 'it',
     rating: 4,
@@ -47,6 +59,7 @@ const books = [
   {
     id: 'javascript-deep-dive',
     title: '진짜 쓰는 실무 엑셀',
+    description: '데이터 정리부터 함수와 피벗 테이블 활용까지, 업무에서 자주 만나는 문제를 엑셀로 풀어 본다.',
     author: '오빠두(전진권)',
     genre: 'it',
     rating: 5,
@@ -56,6 +69,7 @@ const books = [
   {
     id: '혼자-공부하는-파이썬',
     title: '2027 시나공 컴퓨터활용능력 2급 필기 기본서',
+    description: '컴퓨터 일반과 스프레드시트 일반의 핵심 개념을 익히고 기출문제로 2급 필기시험을 준비하는 기본서다.',
     author: '길벗알앤디',
     genre: 'it',
     rating: 3,

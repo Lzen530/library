@@ -1,34 +1,86 @@
-﻿'use client';
+'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import GenreSection from '@/components/GenreSection';
+import BookForm from '@/components/BookForm';
+import { genres } from '@/data/books';
 
-const genres = [
-  { id: 'novel', name: '소설', title: '📖 소설' },
-  { id: 'essay', name: '에세이', title: '✍️ 에세이' },
-  { id: 'it', name: 'IT', title: '🖥️ IT' },
-  { id: 'poem', name: '시', title: '🌸 시' },
-];
+const storageKey = 'my-bookshelf';
 
-export default function BookShelf({ books }) {
+function isValidShelf(items) {
+  return Array.isArray(items) && items.every((book) =>
+    book && (typeof book.id === 'string' || Number.isInteger(book.id)) &&
+    typeof book.title === 'string' && book.title.trim() &&
+    typeof book.author === 'string' && genres.some(({ id }) => id === book.genre) &&
+    Number.isInteger(book.rating) && book.rating >= 1 && book.rating <= 5 &&
+    typeof book.isRead === 'boolean'
+  ) && new Set(items.map((book) => String(book.id))).size === items.length;
+}
+
+export default function BookShelf({ initialBooks }) {
   const [query, setQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
-  const [shelfBooks, setShelfBooks] = useState(books);
+  const [books, setBooks] = useState(initialBooks);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (isValidShelf(saved)) {
+        setBooks(saved.map((book) => ({
+          ...book,
+          isCustom: !initialBooks.some(({ id }) => id === book.id),
+        })));
+      }
+    } catch {
+      // 저장소를 읽을 수 없으면 기본 책장을 사용한다.
+    }
+    setLoaded(true);
+  }, [initialBooks]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(books));
+    } catch {
+      // 저장 공간이 부족해도 현재 화면에서 편집할 수 있다.
+    }
+  }, [books, loaded]);
 
   const searchTerm = query.trim().toLowerCase();
-  const filteredBooks = shelfBooks.filter((book) =>
+  const filteredBooks = books.filter((book) =>
     (selectedGenre === 'all' || book.genre === selectedGenre) &&
     book.title.toLowerCase().includes(searchTerm)
   );
-  const totalBooks = shelfBooks.length;
-  const finishedBooks = shelfBooks.filter((book) => book.isRead).length;
+  const totalBooks = books.length;
+  const finishedBooks = books.filter((book) => book.isRead).length;
   const progress = totalBooks === 0 ? 0 : Math.round((finishedBooks / totalBooks) * 100);
-  const recommendations = shelfBooks.filter((book) => book.isBest).map((book) => book.title);
+  const recommendations = books.filter((book) => book.rating === 5).map((book) => book.title);
 
   function toggleRead(id) {
-    setShelfBooks((currentBooks) => currentBooks.map((book) =>
+    setBooks((currentBooks) => currentBooks.map((book) =>
       book.id === id ? { ...book, isRead: !book.isRead } : book
     ));
+  }
+
+  function changeRating(id, rating) {
+    setBooks((current) => current.map((book) =>
+      book.id === id ? { ...book, rating } : book
+    ));
+  }
+
+  function addBook(fields) {
+    const book = {
+      ...fields, id: String(Date.now()), rating: 1,
+      isRead: false, isBest: false, isCustom: true,
+    };
+    setBooks((current) => [...current, book]);
+    setQuery('');
+    setSelectedGenre('all');
+  }
+
+  function deleteBook(id) {
+    setBooks((current) => current.filter((book) => book.id !== id));
   }
 
   return (
@@ -57,6 +109,8 @@ export default function BookShelf({ books }) {
           <p><strong>별점 5점 추천:</strong> {recommendations.join(', ')}</p>
         </aside>
       )}
+
+      <BookForm genres={genres} onAdd={addBook} />
 
       <div className="shelf-controls">
         <label htmlFor="book-search">책 제목 검색</label>
@@ -95,6 +149,8 @@ export default function BookShelf({ books }) {
             label={genre.title}
             books={filteredBooks.filter((book) => book.genre === genre.id)}
             onToggleRead={toggleRead}
+            onChangeRating={changeRating}
+            onDelete={deleteBook}
           />
         ))}
     </>

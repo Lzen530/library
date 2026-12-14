@@ -252,3 +252,109 @@ h1 {
 .shelf-controls .empty-message {
   display: block;
 }
+
+.library {
+  overflow-wrap: anywhere;
+}
+
+.library a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.library a:hover {
+  text-decoration: underline;
+}
+
+.book-form {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.book-form label {
+  min-width: 0;
+}
+
+.book-form input,
+.book-form select,
+.book-form button,
+.book-detail a {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 10px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.book-form button,
+.book-detail a {
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+}
+
+.book-rating button,
+.delete {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  min-width: 23px;
+  min-height: 28px;
+  color: inherit;
+  font-size: 19px;
+}
+
+.book-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.book-actions .book-status {
+  margin: 0;
+  padding: 5px 7px;
+}
+
+.delete {
+  color: #a33a36;
+  font-size: 12px;
+}
+
+.book-detail {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: white;
+}
+
+.book-detail h3 {
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.book-detail a {
+  width: fit-content;
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 34px;
+}
+
+@media (max-width: 520px) {
+  .book-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
